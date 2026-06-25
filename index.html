@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Aurora Background -->
+    <div class="aurora-bg">
+        <div class="aurora"></div>
+        <div class="aurora aurora-2"></div>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div class="hearts-container"></div>
+
+    <!-- Sound Control Button -->
+    <button class="sound-toggle-btn" id="sound-toggle-btn" title="Mute/Unmute">
+        🔊
+    </button>
+
+    <!-- Hidden Hearts Progress -->
+    <div class="hidden-hearts-progress" id="hidden-hearts-progress">
+        Hearts: <span id="hearts-count">0</span>/5
+    </div>
+
+    <!-- Hidden Hearts Popup -->
+    <div class="heart-found-popup" id="heart-found-popup" style="display: none;">
+        <div class="heart-popup-content">
+            <div class="heart-popup-emoji">💗</div>
+            <p id="heart-message"></p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Password Screen -->
+        <div class="password-screen active">
+            <!-- Glassmorphism Card -->
+            <div class="glass-card">
+                <!-- Top Glow Effects -->
+                <div class="card-glow card-glow-1"></div>
+                <div class="card-glow card-glow-2"></div>
+
+                <!-- Content -->
+                <div class="card-content">
+                    <h1 class="main-title">ACCESS RESTRICTED ❤️</h1>
+                    
+                    <p class="subtitle">
+                        This birthday experience is reserved for one person only.
+                    </p>
+                    
+                    <p class="instruction">
+                        Enter the secret password.
+                    </p>
+
+                    <!-- Password Input Section -->
+                    <div class="input-group">
+                        <label for="password-input" class="input-label">Password:</label>
+                        <input
+                            type="password"
+                            id="password-input"
+                            class="password-input"
+                            placeholder="Enter the secret..."
+                            autocomplete="off"
+                        />
+                    </div>
+
+                    <!-- Error Message -->
+                    <div class="error-message" id="error-message"></div>
+
+                    <!-- Unlock Button -->
+                    <button class="unlock-btn" id="unlock-btn">
+                        <span class="btn-text">Unlock Experience</span>
+                        <span class="btn-glow"></span>
+                    </button>
+
+                    <!-- Hint -->
+                    <p class="hint">Think about important people and numbers... 💭</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="quiz-screen">
+            <div class="quiz-container">
+                <!-- Progress Section -->
+                <div class="quiz-header">
+                    <div class="quiz-progress">
+                        <div class="progress-info">
+                            <span class="question-number">Question <span id="current-question">1</span>/5</span>
+                            <span class="score-display">Score: <span id="quiz-score">0</span>/5</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Display -->
+                <div class="question-content">
+                    <h2 class="question-text" id="question-text"></h2>
+                </div>
+
+                <!-- Options -->
+                <div class="options-container" id="options-container"></div>
+
+                <!-- Skip/Continue Button -->
+                <button class="quiz-continue-btn" id="quiz-continue-btn" style="display: none;">
+                    Next Question
+                </button>
+            </div>
+        </div>
+
+        <!-- Achievement Screen (Initial Quiz Achievement) -->
+        <div class="achievement-screen">
+            <div class="achievement-container">
+                <div class="achievement-card">
+                    <div class="achievement-icon">🏆</div>
+                    <h2 class="achievement-title">Achievement Unlocked ❤️</h2>
+                    <p class="achievement-subtitle">Official BxMx Historian</p>
+                    
+                    <div class="achievement-score">
+                        <p>Quiz Score</p>
+                        <h3 id="final-score">0/5</h3>
+                    </div>
+
+                    <button class="continue-btn" id="achievement-continue">
+                        Continue
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Center (Unlock achievements one at a time) -->
+        <div class="achievement-center-screen">
+            <div class="achievement-center-container">
+                <h1 class="center-title">Achievement Center 🏆</h1>
+                <div class="achievement-item-wrapper">
+                    <div class="achievement-item-card" id="current-achievement">
+                        <!-- Achievement will be populated by JS -->
+                    </div>
+                </div>
+                <button class="continue-btn" id="next-achievement-btn" style="display: none;">
+                    Next Achievement
+                </button>
+                <button class="continue-btn" id="achievements-complete-btn" style="display: none;">
+                    Continue
+                </button>
+            </div>
+        </div>
+
+        <!-- Archive Screen -->
+        <div class="archive-screen">
+            <div class="archive-container">
+                <div class="archive-display">
+                    <div class="archive-header">BXMX DATABASE ARCHIVE</div>
+                    <div class="archive-scan" id="archive-scan">Scanning BXMX Database...</div>
+                    <div class="archive-progress" id="archive-progress">
+                        <div class="progress-bar-archive">
+                            <div class="progress-fill-archive" id="archive-progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="archive-results" id="archive-results" style="display: none;">
+                        <div class="result-line">Relationship Status: ❤️ Stable</div>
+                        <div class="result-line">Photos Found: ✓</div>
+                        <div class="result-line">Voice Calls Found: ✓</div>
+                        <div class="result-line">Inside Jokes Located: ✓</div>
+                        <div class="result-line">Arguments Survived: ✓</div>
+                        <div class="result-line loading">Loading...</div>
+                        <div class="result-line summary">127 happy memories found.</div>
+                        <div class="result-line alert">⚠️ 1 expired document detected.</div>
+                        <div class="result-line alert">🔒 1 encrypted file detected.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Expired Document Alert -->
+        <div class="expired-alert-screen">
+            <div class="alert-box">
+                <div class="alert-header">⚠️ ALERT</div>
+                <div class="alert-content">
+                    <p>Expired document detected.</p>
+                    <p><strong>Document ID:</strong> BXMX-2024-01</p>
+                    <p><strong>Status:</strong> EXPIRED</p>
+                    <p><strong>Action Required:</strong> Review immediately.</p>
+                </div>
+                <button class="alert-btn" id="open-document-btn">Open Document</button>
+            </div>
+        </div>
+
+        <!-- Subscription Agreement -->
+        <div class="subscription-screen">
+            <div class="subscription-container">
+                <div class="subscription-doc">
+                    <div class="doc-header">BUTT SMACKING SUBSCRIPTION AGREEMENT™</div>
+                    
+                    <div class="doc-section">
+                        <p><strong>Original Sign Date:</strong> <span id="sign-date">2024</span></p>
+                        <p><strong>Subscriber:</strong> Him</p>
+                        <p><strong>Provider:</strong> Mims Industries Ltd.</p>
+                    </div>
+
+                    <div class="doc-section">
+                        <p>After a routine audit it has been determined that your subscription has expired and requires immediate renewal.</p>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>Benefits Included</h3>
+                        <ul>
+                            <li>✅ Unlimited access to girlfriend cuddles</li>
+                            <li>✅ Premium teasing package</li>
+                            <li>✅ Daily affection updates</li>
+                            <li>✅ Priority boyfriend status</li>
+                            <li>✅ Birthday privileges</li>
+                        </ul>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>Subscriber Responsibilities</h3>
+                        <ul>
+                            <li>✅ Continue being cute</li>
+                            <li>✅ Continue tolerating girlfriend nonsense</li>
+                            <li>✅ Accept occasional bullying</li>
+                            <li>✅ Maintain good boyfriend standards</li>
+                        </ul>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>Failure to Renew May Result In:</h3>
+                        <ul>
+                            <li>• Increased missing-you complaints</li>
+                            <li>• Random affection attacks</li>
+                            <li>• Additional paperwork</li>
+                        </ul>
+                    </div>
+
+                    <div class="doc-section">
+                        <p><strong>Subscription Term:</strong> Lifetime</p>
+                        <p><strong>Price:</strong> One kiss and continued commitment</p>
+                    </div>
+
+                    <div class="doc-section">
+                        <h3>Renewal Options</h3>
+                        <div class="renewal-options">
+                            <label class="renewal-option">
+                                <input type="radio" name="renewal" value="1month" disabled>
+                                <span>1 Month (disabled)</span>
+                            </label>
+                            <label class="renewal-option">
+                                <input type="radio" name="renewal" value="1year" disabled>
+                                <span>1 Year (disabled)</span>
+                            </label>
+                            <label class="renewal-option">
+                                <input type="radio" name="renewal" value="lifetime" checked>
+                                <span>Lifetime (active)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="renew-btn" id="renew-subscription-btn">Renew Subscription</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Renewal Success -->
+        <div class="renewal-success-screen">
+            <div class="success-message">
+                <div class="success-icon">✨</div>
+                <h1>Subscription Successfully Renewed ❤️</h1>
+            </div>
+        </div>
+
+        <!-- Choose Your Fate -->
+        <div class="fate-screen">
+            <div class="fate-container">
+                <div class="scenario-box" id="scenario-box">
+                    <h2 id="scenario-question"></h2>
+                    <div class="scenario-options" id="scenario-options"></div>
+                </div>
+                <div class="scenario-result" id="scenario-result" style="display: none;">
+                    <p id="result-text"></p>
+                    <button class="continue-btn" id="next-scenario-btn">Next Scenario</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Birthday Reward Generator -->
+        <div class="reward-screen">
+            <div class="reward-container">
+                <h1>Birthday Reward Generator 🎁</h1>
+                <div class="reward-spinner" id="reward-spinner">
+                    <div class="spinner-wheel">
+                        <div class="wheel-item">❤️ Forehead Kiss</div>
+                        <div class="wheel-item">🤗 Emergency Hug</div>
+                        <div class="wheel-item">💕 Extra Love</div>
+                        <div class="wheel-item">😎 Brag Rights</div>
+                        <div class="wheel-item">🎂 Birthday Perks</div>
+                        <div class="wheel-item">👑 Legendary Reward</div>
+                    </div>
+                    <div class="spinner-pointer"></div>
+                </div>
+                <p class="reward-display" id="reward-display"></p>
+                <button class="continue-btn spin-btn" id="spin-btn">Generate Birthday Reward</button>
+            </div>
+        </div>
+
+        <!-- Encrypted File Alert -->
+        <div class="encrypted-alert-screen">
+            <div class="encryption-box">
+                <div class="encryption-header">🔒 ENCRYPTED FILE DETECTED</div>
+                <div class="decryption-progress" id="decryption-progress">
+                    <p>Decrypting...</p>
+                    <div class="progress-bar-encryption">
+                        <div class="progress-fill-encryption" id="decryption-progress-fill"></div>
+                    </div>
+                </div>
+                <div class="access-granted" id="access-granted" style="display: none;">
+                    <p>✓ Access Granted</p>
+                    <button class="continue-btn" id="open-envelope-btn">Open Envelope</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline Screen -->
+        <div class="timeline-screen">
+            <div class="timeline-container">
+                <h1 class="timeline-title">Our Story 💕</h1>
+                
+                <div class="timeline-items" id="timeline-items">
+                    <!-- Timeline items will be added by JavaScript -->
+                </div>
+
+                <button class="continue-btn" id="timeline-continue">
+                    Continue
+                </button>
+            </div>
+        </div>
+
+        <!-- Letter Screen -->
+        <div class="letter-screen">
+            <div class="letter-container">
+                <div class="letter-card">
+                    <div class="letter-content" id="letter-content">
+                        <h1>Happy Birthday ❤️</h1>
+                        <p>If there's one thing this little project should remind you of, it's that what we have is real.</p>
+                        
+                        <p>We are different in many ways. We've had difficult conversations, long-distance struggles, misunderstandings, and moments where things felt uncertain.</p>
+                        
+                        <p>But we've also had laughter, growth, patience, forgiveness, and countless hours choosing to understand each other instead of giving up.</p>
+                        
+                        <p>Thank you for loving me.</p>
+                        
+                        <p>Thank you for staying.</p>
+                        
+                        <p>Thank you for being one of the most important people in my life.</p>
+                        
+                        <p>I pray this new year brings you peace, good health, success, and happiness in every area of your life.</p>
+                        
+                        <p>And selfishly... I hope I get to be part of that journey too.</p>
+                        
+                        <p>Happy Birthday.</p>
+                        
+                        <p class="letter-signature">Love always,<br><br>Mims ❤️</p>
+                    </div>
+                </div>
+
+                <button class="continue-btn" id="letter-continue">
+                    Continue to Celebration
+                </button>
+            </div>
+        </div>
+
+        <!-- Final Celebration Screen -->
+        <div class="celebration-screen">
+            <div class="celebration-content">
+                <h1 class="celebration-title">Happy Birthday ❤️</h1>
+                <p class="celebration-subtitle">Thank you for taking this journey.</p>
+                
+                <button class="restart-btn" id="restart-btn">
+                    Restart Experience
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confetti-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
